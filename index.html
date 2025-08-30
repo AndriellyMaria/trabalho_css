@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<link rel="stylesheet" href="style.css">
+<title>CSS Tutorial Interativo</title>
+</head>
+<body>
+<div class="sidebar">
+  <h3>CSS Tutorial</h3>
+  <button onclick="toggleSection('css-home')">Home</button>
+  <button onclick="toggleSection('css-intro')">Introduction</button>
+  <button onclick="toggleSection('css-syntax')">Syntax</button>
+  <button onclick="toggleSection('css-selectors')">Selectors</button>
+  <button onclick="toggleSection('css-addcss')">How to Add CSS</button>
+  <button onclick="toggleSection('css-comments')">Comments</button>
+  <button onclick="toggleSection('css-errors')">Errors</button>
+  <button onclick="toggleSection('css-colors')">Colors</button>
+  <button onclick="toggleSection('css-backgrounds')">Backgrounds</button>
+  <button onclick="toggleSection('css-borders')">Borders</button>
+  <button onclick="toggleSection('css-margins')">Margins</button>
+  <button onclick="toggleSection('css-margin-collapse')">Margin Collapse</button>
+  <button onclick="toggleSection('css-padding')">Padding</button>
+  <button onclick="toggleSection('css-size')">Height/Width/Max-width</button>
+  <button onclick="toggleSection('css-boxmodel')">Box Model</button>
+  <button onclick="toggleSection('css-outline')">Outline</button>
+  <button onclick="toggleSection('css-text')">Text</button>
+  <button onclick="toggleSection('css-fonts')">Fonts</button>
+  <button onclick="toggleSection('css-icons')">Icons</button>
+  <button onclick="toggleSection('css-links')">Links</button>
+  <button onclick="toggleSection('css-lists')">Lists</button>
+  <button onclick="toggleSection('css-tables')">Tables</button>
+  <button onclick="toggleSection('css-display')">Display</button>
+  <button onclick="toggleSection('css-maxwidth')">Max-width</button>
+  <button onclick="toggleSection('css-position')">Positioning</button>
+  <button onclick="toggleSection('css-zindex')">Z-index</button>
+  <button onclick="toggleSection('css-overflow')">Overflow</button>
+  <button onclick="toggleSection('css-float')">Float</button>
+  <button onclick="toggleSection('css-inlineblock')">Inline-block</button>
+  <button onclick="toggleSection('css-align')">Align</button>
+  <button onclick="toggleSection('css-combinators')">Combinators</button>
+  <button onclick="toggleSection('css-pseudoclasses')">Pseudo-classes</button>
+  <button onclick="toggleSection('css-pseudoelements')">Pseudo-elements</button>
+  <button onclick="toggleSection('css-opacity')">Opacity</button>
+  <button onclick="toggleSection('css-navbar')">Navigation Bars</button>
+  <button onclick="toggleSection('css-dropdowns')">Dropdowns</button>
+</div>
+
+<div class="main">
+
+<section id="css-home" class="hidden-section" style="display:block">
+  <h2>Home</h2>
+  <p class="summary">Página inicial do projeto. Use o menu à esquerda para navegar. Cada tópico traz um resumo, um exemplo prático e uma atividade rápida.</p>
+  <div class="preview">Pronto para aprender CSS de forma prática. Escolha um tópico na barra lateral.</div>
+  <div class="quiz" data-quiz="home">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-home" value="a"> HTML define a aparência, CSS define a estrutura</label>
+      <label><input type="radio" name="q-home" value="b"> CSS define a aparência, HTML define a estrutura</label>
+      <label><input type="radio" name="q-home" value="c"> Nenhuma das anteriores</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('home','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-intro" class="hidden-section">
+  <h2>Introduction</h2>
+  <p class="summary">CSS estiliza páginas separando conteúdo de apresentação, facilitando manutenção e consistência visual.</p>
+  <div class="controls">
+    <input id="introColor" class="input" type="color" value="#2b7cff">
+    <button class="btn" onclick="applyTextColor('introText','introColor',this)">Aplicar cor</button>
+  </div>
+  <div id="introText" class="preview">Texto estilizado por CSS</div>
+  <div class="quiz" data-quiz="intro">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-intro" value="a"> CSS substitui JavaScript</label>
+      <label><input type="radio" name="q-intro" value="b"> CSS controla estilo e layout</label>
+      <label><input type="radio" name="q-intro" value="c"> CSS é um banco de dados</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('intro','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-syntax" class="hidden-section">
+  <h2>Syntax</h2>
+  <p class="summary">A regra CSS é formada por seletor e declarações no formato propriedade: valor.</p>
+  <pre><code>p { color: red; font-size: 18px; }</code></pre>
+  <div class="controls">
+    <select id="syntaxProp" class="select">
+      <option value="color">color</option>
+      <option value="backgroundColor">background-color</option>
+      <option value="fontSize">font-size</option>
+    </select>
+    <input id="syntaxVal" class="input" placeholder="Ex: blue, 24px, #333">
+    <button class="btn" onclick="applyStyleKV('syntaxBox','syntaxProp','syntaxVal',this)">Aplicar</button>
+  </div>
+  <div id="syntaxBox" class="preview">Alvo da regra</div>
+  <div class="quiz" data-quiz="syntax">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-syntax" value="a"> Declarações não precisam de ponto e vírgula</label>
+      <label><input type="radio" name="q-syntax" value="b"> Declarações usam ponto e vírgula</label>
+      <label><input type="radio" name="q-syntax" value="c"> Não existem seletores</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('syntax','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-selectors" class="hidden-section">
+  <h2>Selectors</h2>
+  <p class="summary">Seletores escolhem elementos: por tag, classe, id, atributo e combinações.</p>
+  <div class="controls">
+    <select id="selTarget" class="select">
+      <option value="tag">p</option>
+      <option value="class">.destaque</option>
+      <option value="id">#alvo</option>
+    </select>
+    <input id="selColor" class="input" type="color" value="#e91e63">
+    <button class="btn" onclick="applySelectorDemo('selTarget','selColor',this)">Aplicar</button>
+  </div>
+  <div class="preview">
+    <p>Parágrafo alvo por tag</p>
+    <p class="destaque">Parágrafo com classe</p>
+    <p id="alvo">Parágrafo com id</p>
+  </div>
+  <div class="quiz" data-quiz="selectors">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-selectors" value="a"> #id seleciona classes</label>
+      <label><input type="radio" name="q-selectors" value="b"> .classe seleciona classes</label>
+      <label><input type="radio" name="q-selectors" value="c"> tag#classe é válido</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('selectors','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-addcss" class="hidden-section">
+  <h2>How to Add CSS</h2>
+  <p class="summary">Três formas: inline no elemento, interno em style, externo via arquivo .css.</p>
+  <div class="controls">
+    <select id="addWhere" class="select">
+      <option value="inline">inline</option>
+      <option value="internal">internal</option>
+      <option value="external">external</option>
+    </select>
+    <button class="btn" onclick="demoAddCSS('addWhere',this)">Mostrar</button>
+  </div>
+  <div id="addResult" class="preview"></div>
+  <div class="quiz" data-quiz="addcss">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-addcss" value="a"> Inline aplica em um arquivo .css</label>
+      <label><input type="radio" name="q-addcss" value="b"> Externo usa link para .css</label>
+      <label><input type="radio" name="q-addcss" value="c"> Interno precisa de JavaScript</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('addcss','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-comments" class="hidden-section">
+  <h2>Comments</h2>
+  <p class="summary">Comentários documentam código e não afetam o estilo. Em CSS usam-se marcadores de bloco.</p>
+  <div class="controls">
+    <textarea id="commentInput" class="input" placeholder="Escreva algo e clique para alternar exibição"></textarea>
+    <button class="btn" onclick="toggleShow('commentDemo','commentInput',this)">Mostrar/Ocultar</button>
+  </div>
+  <div id="commentDemo" class="preview" style="display:none"></div>
+  <div class="quiz" data-quiz="comments">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-comments" value="a"> Comentários alteram a página</label>
+      <label><input type="radio" name="q-comments" value="b"> Comentários não alteram a página</label>
+      <label><input type="radio" name="q-comments" value="c"> Comentários só existem em HTML</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('comments','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-errors" class="hidden-section">
+  <h2>Errors</h2>
+  <p class="summary">Erros comuns: esquecer ponto e vírgula, digitar propriedades inválidas, chaves não fechadas.</p>
+  <div class="controls">
+    <input id="errColor" class="input" type="color" value="#009688">
+    <button class="btn" onclick="applyTextColor('errBox','errColor',this)">Corrigir cor</button>
+  </div>
+  <div id="errBox" class="preview" style="color:pink">Texto com cor incorreta</div>
+  <div class="quiz" data-quiz="errors">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-errors" value="a"> O ponto e vírgula é opcional entre declarações</label>
+      <label><input type="radio" name="q-errors" value="b"> O ponto e vírgula separa declarações</label>
+      <label><input type="radio" name="q-errors" value="c"> O CSS ignora chaves</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('errors','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-colors" class="hidden-section">
+  <h2>Colors</h2>
+  <p class="summary">Cores podem ser definidas por palavras-chave, RGB, HEX e HSL.</p>
+  <div class="controls">
+    <input id="colorRGB" class="input" placeholder="rgb(34,139,230)">
+    <input id="colorHEX" class="input" placeholder="#1e88e5">
+    <input id="colorHSL" class="input" placeholder="hsl(210,80%,50%)">
+    <button class="btn" onclick="setColorsDemo('colorDemo','colorRGB','colorHEX','colorHSL',this)">Aplicar</button>
+  </div>
+  <div id="colorDemo" class="preview">Use RGB, HEX ou HSL</div>
+  <div class="quiz" data-quiz="colors">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-colors" value="a"> HEX usa valores de 0 a 100</label>
+      <label><input type="radio" name="q-colors" value="b"> HSL usa matiz, saturação e luminosidade</label>
+      <label><input type="radio" name="q-colors" value="c"> RGB não representa cores</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('colors','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-backgrounds" class="hidden-section">
+  <h2>Backgrounds</h2>
+  <p class="summary">Controle cor, imagem, repetição, posição, fixação e use a forma abreviada background.</p>
+  <div class="controls">
+    <input id="bgColor" class="input" type="color" value="#ffe082">
+    <input id="bgImage" class="input" placeholder="URL de imagem">
+    <select id="bgRepeat" class="select">
+      <option value="no-repeat">no-repeat</option><option>repeat</option><option>repeat-x</option><option>repeat-y</option>
+    </select>
+    <select id="bgPos" class="select">
+      <option value="center center">center center</option><option value="top left">top left</option><option value="bottom right">bottom right</option>
+    </select>
+    <select id="bgAttach" class="select">
+      <option value="scroll">scroll</option><option value="fixed">fixed</option><option value="local">local</option>
+    </select>
+    <button class="btn" onclick="applyBackground('bgPrev','bgColor','bgImage','bgRepeat','bgPos','bgAttach',this)">Aplicar</button>
+  </div>
+  <div id="bgPrev" class="preview" style="min-height:120px;display:flex;align-items:center;justify-content:center">Fundo</div>
+  <div class="quiz" data-quiz="backgrounds">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-backgrounds" value="a"> background-repeat controla posição</label>
+      <label><input type="radio" name="q-backgrounds" value="b"> background-position controla posição</label>
+      <label><input type="radio" name="q-backgrounds" value="c"> background-attachment define cor</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('backgrounds','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-borders" class="hidden-section">
+  <h2>Borders</h2>
+  <p class="summary">Ajuste largura, cor, lados, forma abreviada e cantos arredondados.</p>
+  <div class="controls">
+    <input id="bdWidth" class="input" type="number" placeholder="largura px">
+    <select id="bdStyle" class="select">
+      <option>solid</option><option>dashed</option><option>dotted</option><option>double</option><option>groove</option>
+    </select>
+    <input id="bdColor" class="input" type="color" value="#3949ab">
+    <input id="bdRadius" class="input" type="number" placeholder="radius px">
+    <button class="btn" onclick="applyBorder('bdBox','bdWidth','bdStyle','bdColor','bdRadius',this)">Aplicar</button>
+  </div>
+  <div id="bdBox" class="preview">Borda</div>
+  <div class="quiz" data-quiz="borders">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-borders" value="a"> border-radius arredonda cantos</label>
+      <label><input type="radio" name="q-borders" value="b"> border-radius muda cor</label>
+      <label><input type="radio" name="q-borders" value="c"> border-width muda posição</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('borders','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-margins" class="hidden-section">
+  <h2>Margins</h2>
+  <p class="summary">Controla o espaço externo do elemento, afastando-o de vizinhos.</p>
+  <div class="controls">
+    <input id="mgAll" class="input" type="number" placeholder="margem px">
+    <button class="btn" onclick="applyStyleLiteral('mgBox','margin','mgAll','px',this)">Aplicar</button>
+  </div>
+  <div id="mgBox" class="preview">Margens</div>
+  <div class="quiz" data-quiz="margins">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-margins" value="a"> Margin é espaço interno</label>
+      <label><input type="radio" name="q-margins" value="b"> Margin é espaço externo</label>
+      <label><input type="radio" name="q-margins" value="c"> Margin altera fonte</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('margins','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-margin-collapse" class="hidden-section">
+  <h2>Margin Collapse</h2>
+  <p class="summary">Margens verticais adjacentes podem colapsar, resultando na maior delas ao invés da soma.</p>
+  <div class="preview" style="padding:10px;background:#fff">
+    <div id="mcA" style="background:#c8e6c9;height:40px;margin-bottom:20px">A</div>
+    <div id="mcB" style="background:#ffcdd2;height:40px;margin-top:20px">B</div>
+  </div>
+  <div class="controls">
+    <input id="mcTop" class="input" type="number" placeholder="margem-top de B">
+    <button class="btn" onclick="applyStyleLiteral('mcB','marginTop','mcTop','px',this)">Aplicar</button>
+  </div>
+  <div class="quiz" data-quiz="margincollapse">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-mc" value="a"> Margens horizontais colapsam por padrão</label>
+      <label><input type="radio" name="q-mc" value="b"> Margens verticais adjacentes podem colapsar</label>
+      <label><input type="radio" name="q-mc" value="c"> Margens nunca colapsam</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('margincollapse','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-padding" class="hidden-section">
+  <h2>Padding</h2>
+  <p class="summary">Espaço interno que afasta o conteúdo das bordas do próprio elemento.</p>
+  <div class="controls">
+    <input id="pdAll" class="input" type="number" placeholder="padding px">
+    <button class="btn" onclick="applyStyleLiteral('pdBox','padding','pdAll','px',this)">Aplicar</button>
+  </div>
+  <div id="pdBox" class="preview">Padding</div>
+  <div class="quiz" data-quiz="padding">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-padding" value="a"> Padding é espaço externo</label>
+      <label><input type="radio" name="q-padding" value="b"> Padding é espaço interno</label>
+      <label><input type="radio" name="q-padding" value="c"> Padding muda cor</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('padding','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-size" class="hidden-section">
+  <h2>Height, Width & Max-width</h2>
+  <p class="summary">Controle dimensões e limite máximo para evitar layouts quebrados em telas pequenas.</p>
+  <div class="controls">
+    <input id="szW" class="input" type="number" placeholder="largura px">
+    <input id="szH" class="input" type="number" placeholder="altura px">
+    <input id="szMaxW" class="input" type="number" placeholder="max-width px">
+    <button class="btn" onclick="applySizeLimit('sizeBox','szW','szH','szMaxW',this)">Aplicar</button>
+  </div>
+  <div id="sizeBox" class="preview" style="background:#fff3e0">Dimensionável</div>
+  <div class="quiz" data-quiz="size">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-size" value="a"> max-width limita a largura máxima</label>
+      <label><input type="radio" name="q-size" value="b"> height define a largura</label>
+      <label><input type="radio" name="q-size" value="c"> width define a altura</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('size','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-boxmodel" class="hidden-section">
+  <h2>Box Model</h2>
+  <p class="summary">O tamanho total de um elemento considera conteúdo, padding, borda e margem.</p>
+  <div class="controls">
+    <input id="bmPad" class="input" type="number" placeholder="padding px">
+    <input id="bmBorder" class="input" type="number" placeholder="border px">
+    <input id="bmMargin" class="input" type="number" placeholder="margin px">
+    <button class="btn" onclick="applyBoxModel('bmBox','bmPad','bmBorder','bmMargin',this)">Aplicar</button>
+  </div>
+  <div id="bmBox" class="preview">Modelo de caixa</div>
+  <div class="quiz" data-quiz="boxmodel">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-bm" value="a"> Padding é fora da borda</label>
+      <label><input type="radio" name="q-bm" value="b"> Padding é dentro da borda</label>
+      <label><input type="radio" name="q-bm" value="c"> Margem é dentro da borda</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('boxmodel','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-outline" class="hidden-section">
+  <h2>Outline</h2>
+  <p class="summary">Contorno não afeta o fluxo e pode ter estilo, cor, largura e offset. Também há atalho outline.</p>
+  <div class="controls">
+    <select id="olStyle" class="select"><option>solid</option><option>dashed</option><option>dotted</option><option>double</option></select>
+    <input id="olColor" class="input" type="color" value="#ff1744">
+    <input id="olWidth" class="input" type="number" placeholder="largura px">
+    <input id="olOffset" class="input" type="number" placeholder="offset px">
+    <button class="btn" onclick="applyOutline('olBox','olColor','olWidth','olStyle','olOffset',this)">Aplicar</button>
+  </div>
+  <div id="olBox" class="preview">Contorno</div>
+  <div class="quiz" data-quiz="outline">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-outline" value="a"> outline-offset cria espaço do contorno</label>
+      <label><input type="radio" name="q-outline" value="b"> outline-offset muda a cor</label>
+      <label><input type="radio" name="q-outline" value="c"> outline afeta o layout</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('outline','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-text" class="hidden-section">
+  <h2>Text</h2>
+  <p class="summary">Controle cor, alinhamento, decoração, transformação, espaçamento e sombra.</p>
+  <div class="controls">
+    <input id="txColor" class="input" type="color" value="#212121">
+    <select id="txAlign" class="select"><option>left</option><option>center</option><option>right</option></select>
+    <select id="txDecor" class="select"><option value="none">none</option><option value="underline">underline</option><option value="line-through">line-through</option></select>
+    <select id="txTrans" class="select"><option value="none">none</option><option value="uppercase">uppercase</option><option value="capitalize">capitalize</option></select>
+    <input id="txSpace" class="input" type="number" placeholder="letter-spacing px">
+    <input id="txShadow" class="input" placeholder="ex: 1px 1px 2px #000">
+    <button class="btn" onclick="applyText('txBox','txColor','txAlign','txDecor','txTrans','txSpace','txShadow',this)">Aplicar</button>
+  </div>
+  <div id="txBox" class="preview">Texto configurável</div>
+  <div class="quiz" data-quiz="text">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-text" value="a"> text-align controla vertical</label>
+      <label><input type="radio" name="q-text" value="b"> text-align controla horizontal</label>
+      <label><input type="radio" name="q-text" value="c"> text-transform muda fonte</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('text','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-fonts" class="hidden-section">
+  <h2>Fonts</h2>
+  <p class="summary">Defina família, tamanho, estilo, fallbacks e combine fontes. É possível usar Google Fonts.</p>
+  <div class="controls">
+    <select id="ftFamily" class="select">
+      <option value="Arial, Helvetica, sans-serif">Arial</option>
+      <option value="'Times New Roman', Times, serif">Times New Roman</option>
+      <option value="'Courier New', Courier, monospace">Courier New</option>
+      <option value="Georgia, serif">Georgia</option>
+      <option value="Verdana, Geneva, sans-serif">Verdana</option>
+    </select>
+    <input id="ftSize" class="input" type="number" placeholder="tamanho px">
+    <select id="ftStyle" class="select"><option value="normal">normal</option><option value="italic">italic</option></select>
+    <button class="btn" onclick="applyFont('ftBox','ftFamily','ftSize','ftStyle',this)">Aplicar</button>
+  </div>
+  <div id="ftBox" class="preview">Fonte configurável</div>
+  <div class="quiz" data-quiz="fonts">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-fonts" value="a"> font-family aceita várias fontes como fallback</label>
+      <label><input type="radio" name="q-fonts" value="b"> font-size escolhe a família</label>
+      <label><input type="radio" name="q-fonts" value="c"> font-style define cor</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('fonts','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-icons" class="hidden-section">
+  <h2>Icons</h2>
+  <p class="summary">Ícones podem ser fontes, imagens SVG ou emojis; tamanho ajustado por font-size.</p>
+  <div class="controls">
+    <input id="icSize" class="input" type="number" placeholder="tamanho px">
+    <button class="btn" onclick="applyStyleLiteral('icDemo','fontSize','icSize','px',this)">Aplicar</button>
+  </div>
+  <div id="icDemo" class="preview" style="font-size:24px">⭐ ícone</div>
+  <div class="quiz" data-quiz="icons">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-icons" value="a"> font-size aumenta ícones baseados em fonte</label>
+      <label><input type="radio" name="q-icons" value="b"> font-size muda o texto, não ícones</label>
+      <label><input type="radio" name="q-icons" value="c"> ícones não existem em CSS</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('icons','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-links" class="hidden-section">
+  <h2>Links</h2>
+  <p class="summary">Links mudam estado com pseudo-classes e podem ter cores e decorações personalizadas.</p>
+  <div class="controls">
+    <input id="lnkColor" class="input" type="color" value="#1976d2">
+    <button class="btn" onclick="applyLinkColor('lnkDemo','lnkColor',this)">Aplicar</button>
+  </div>
+  <a id="lnkDemo" class="preview" href="#" style="display:inline-block">Link de exemplo</a>
+  <div class="quiz" data-quiz="links">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-links" value="a"> :hover aplica quando passa o mouse</label>
+      <label><input type="radio" name="q-links" value="b"> :active aplica ao digitar</label>
+      <label><input type="radio" name="q-links" value="c"> :visited nunca é usado</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('links','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-lists" class="hidden-section">
+  <h2>Lists</h2>
+  <p class="summary">Controle marcadores, numeração e aparência com list-style-*.</p>
+  <div class="controls">
+    <select id="lsType" class="select">
+      <option value="disc">disc</option><option value="circle">circle</option><option value="square">square</option><option value="decimal">decimal</option><option value="none">none</option>
+    </select>
+    <button class="btn" onclick="applyListStyle('lsDemo','lsType',this)">Aplicar</button>
+  </div>
+  <ul id="lsDemo" class="preview">
+    <li>Item 1</li><li>Item 2</li><li>Item 3</li>
+  </ul>
+  <div class="quiz" data-quiz="lists">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-lists" value="a"> list-style-type altera o tipo de marcador</label>
+      <label><input type="radio" name="q-lists" value="b"> list-style-type altera cor</label>
+      <label><input type="radio" name="q-lists" value="c"> list-style-type altera fonte</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('lists','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-tables" class="hidden-section">
+  <h2>Tables</h2>
+  <p class="summary">Bordas, tamanho, alinhamento, estilo e responsividade usando overflow.</p>
+  <div class="controls">
+    <input id="tbBorderW" class="input" type="number" placeholder="border px">
+    <input id="tbBorderC" class="input" type="color" value="#455a64">
+    <button class="btn" onclick="applyTable('tbDemo','tbBorderW','tbBorderC',this)">Aplicar</button>
+  </div>
+  <div class="responsive-table">
+    <table id="tbDemo">
+      <tr><th>Produto</th><th>Qtd</th><th>Preço</th></tr>
+      <tr><td>Caneta</td><td>2</td><td>R$ 5</td></tr>
+      <tr><td>Caderno</td><td>1</td><td>R$ 20</td></tr>
+    </table>
+  </div>
+  <div class="quiz" data-quiz="tables">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-tables" value="a"> overflow-x:auto ajuda na responsividade</label>
+      <label><input type="radio" name="q-tables" value="b"> border-collapse aumenta o tamanho</label>
+      <label><input type="radio" name="q-tables" value="c"> tabelas não podem ter estilo</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('tables','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-display" class="hidden-section">
+  <h2>Display</h2>
+  <p class="summary">Define como um elemento é exibido: block, inline, inline-block, flex, grid e none.</p>
+  <div class="controls">
+    <select id="dpSel" class="select"><option>block</option><option>inline</option><option>inline-block</option><option>flex</option><option>grid</option><option>none</option></select>
+    <button class="btn" onclick="applyDisplay('dpBox','dpSel',this)">Aplicar</button>
+  </div>
+  <div id="dpBox" class="preview">Display</div>
+  <div class="quiz" data-quiz="display">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-display" value="a"> inline permite width e height facilmente</label>
+      <label><input type="radio" name="q-display" value="b"> block ocupa linha inteira</label>
+      <label><input type="radio" name="q-display" value="c"> none mostra o elemento</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('display','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-maxwidth" class="hidden-section">
+  <h2>Max-width</h2>
+  <p class="summary">Evita que elementos fiquem muito largos em telas grandes, mantendo legibilidade.</p>
+  <div class="controls">
+    <input id="mxMin" class="input" type="number" placeholder="min-width px">
+    <input id="mxMax" class="input" type="number" placeholder="max-width px">
+    <button class="btn" onclick="applyMaxMinWidth('mxBox','mxMin','mxMax',this)">Aplicar</button>
+  </div>
+  <div id="mxBox" class="preview">Limites de largura</div>
+  <div class="quiz" data-quiz="maxwidth">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-maxwidth" value="a"> max-width define sempre a altura</label>
+      <label><input type="radio" name="q-maxwidth" value="b"> max-width limita a largura máxima</label>
+      <label><input type="radio" name="q-maxwidth" value="c"> min-width reduz a largura</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('maxwidth','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-position" class="hidden-section">
+  <h2>Positioning</h2>
+  <p class="summary">Posiciona elementos como static, relative, absolute, fixed ou sticky.</p>
+  <div class="controls">
+    <select id="posSel" class="select"><option>static</option><option>relative</option><option>absolute</option><option>fixed</option><option>sticky</option></select>
+    <button class="btn" onclick="applyPosition('posBox','posSel',this)">Aplicar</button>
+  </div>
+  <div id="posBox" class="preview">Posição</div>
+  <div class="quiz" data-quiz="position">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-position" value="a"> absolute usa o fluxo normal</label>
+      <label><input type="radio" name="q-position" value="b"> relative desloca a partir de si mesmo</label>
+      <label><input type="radio" name="q-position" value="c"> fixed rola com a página</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('position','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-zindex" class="hidden-section">
+  <h2>Z-index</h2>
+  <p class="summary">Controla a ordem de sobreposição quando elementos se interceptam e têm posicionamento.</p>
+  <div class="controls">
+    <input id="zVal" class="input" type="number" placeholder="z-index">
+    <button class="btn" onclick="applyZIndex('zDiv2','zVal',this)">Aplicar</button>
+  </div>
+  <div class="row">
+    <div id="zDiv1">A</div>
+    <div id="zDiv2" style="z-index:0">B</div>
+  </div>
+  <div class="quiz" data-quiz="zindex">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-zindex" value="a"> z-index funciona com position não-static</label>
+      <label><input type="radio" name="q-zindex" value="b"> z-index funciona sempre</label>
+      <label><input type="radio" name="q-zindex" value="c"> z-index define cor</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('zindex','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-overflow" class="hidden-section">
+  <h2>Overflow</h2>
+  <p class="summary">Controla como conteúdo extravasado é mostrado: visible, hidden, scroll ou auto.</p>
+  <div class="controls">
+    <select id="ovSel" class="select"><option>visible</option><option>hidden</option><option>scroll</option><option>auto</option></select>
+    <button class="btn" onclick="applyOverflow('overflowBox','ovSel',this)">Aplicar</button>
+  </div>
+  <div id="overflowBox">
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur nec massa quis ipsum blandit euismod. Sed at suscipit eros. Vestibulum a dolor eget nisi elementum.
+  </div>
+  <div class="quiz" data-quiz="overflow">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-overflow" value="a"> hidden oculta o excedente</label>
+      <label><input type="radio" name="q-overflow" value="b"> scroll apaga conteúdo</label>
+      <label><input type="radio" name="q-overflow" value="c"> auto nunca cria barra</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('overflow','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-float" class="hidden-section">
+  <h2>Float</h2>
+  <p class="summary">Faz elementos flutuarem à esquerda ou direita; clear evita que próximos contornem o float.</p>
+  <div class="controls">
+    <select id="flSel" class="select"><option value="none">none</option><option value="left">left</option><option value="right">right</option></select>
+    <button class="btn" onclick="applyFloat('floatBox','flSel',this)">Aplicar</button>
+  </div>
+  <div class="preview" style="min-height:90px">
+    <div id="floatBox" style="width:80px;height:60px;background:#ffecb3">Caixa</div>
+    <p style="clear:both;margin-top:8px">Texto após o float</p>
+  </div>
+  <div class="quiz" data-quiz="float">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-float" value="a"> clear força o elemento a não contornar o float</label>
+      <label><input type="radio" name="q-float" value="b"> float muda a cor</label>
+      <label><input type="radio" name="q-float" value="c"> float apaga o elemento</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('float','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-inlineblock" class="hidden-section">
+  <h2>Inline-block</h2>
+  <p class="summary">Combina fluxo inline com capacidade de definir largura e altura.</p>
+  <div class="preview">
+    <div id="ib1" class="inline-block-example">1</div>
+    <div id="ib2" class="inline-block-example">2</div>
+  </div>
+  <div class="controls">
+    <button class="btn" onclick="applyInlineBlock('ib1','ib2',this)">Aplicar inline-block</button>
+  </div>
+  <div class="quiz" data-quiz="inlineblock">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-inlineblock" value="a"> inline-block aceita width/height</label>
+      <label><input type="radio" name="q-inlineblock" value="b"> inline ignora width/height</label>
+      <label><input type="radio" name="q-inlineblock" value="c"> ambas estão corretas</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('inlineblock','c',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-align" class="hidden-section">
+  <h2>Align</h2>
+  <p class="summary">Alinhe texto horizontalmente com text-align.</p>
+  <div class="controls">
+    <select id="alSel" class="select"><option>left</option><option>center</option><option>right</option></select>
+    <button class="btn" onclick="applyTextAlign('alBox','alSel',this)">Aplicar</button>
+  </div>
+  <div id="alBox" class="preview">Conteúdo alinhável</div>
+  <div class="quiz" data-quiz="align">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-align" value="a"> text-align:center centraliza horizontalmente</label>
+      <label><input type="radio" name="q-align" value="b"> text-align:center centraliza verticalmente</label>
+      <label><input type="radio" name="q-align" value="c"> text-align não existe</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('align','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-combinators" class="hidden-section">
+  <h2>Combinators</h2>
+  <p class="summary">Relacionam elementos: descendente (espaço), filho direto (>), adjacente (+) e irmão geral (~).</p>
+  <div class="preview" id="combWrap">
+    <div class="parent" style="padding:8px;border:1px dashed #aaa">
+      <p>Filho direto p</p>
+      <div><p>Descendente p</p></div>
+      <span>Irmão</span>
+      <p>Adjacente a span</p>
+    </div>
+  </div>
+  <div class="controls">
+    <select id="combSel" class="select">
+      <option value="desc">.parent p</option>
+      <option value="child">.parent > p</option>
+      <option value="adj">span + p</option>
+    </select>
+    <input id="combColor" class="input" type="color" value="#7b1fa2">
+    <button class="btn" onclick="applyCombinatorDemo('combSel','combColor',this)">Aplicar</button>
+  </div>
+  <div class="quiz" data-quiz="combinators">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-comb" value="a"> A > B seleciona descendentes em qualquer nível</label>
+      <label><input type="radio" name="q-comb" value="b"> A > B seleciona filhos diretos</label>
+      <label><input type="radio" name="q-comb" value="c"> A B seleciona apenas irmãos</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('combinators','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-pseudoclasses" class="hidden-section">
+  <h2>Pseudo-classes</h2>
+  <p class="summary">Selecionam estados, como :hover, :focus e :nth-child.</p>
+  <a href="#" id="pcLink" class="preview" style="display:inline-block;padding:8px;border-radius:8px;background:#e3f2fd">Passe o mouse</a>
+  <div class="controls">
+    <input id="pcColor" class="input" type="color" value="#ef5350">
+    <button class="btn" onclick="applyHoverColor('pcLink','pcColor',this)">Cor no hover</button>
+  </div>
+  <div class="quiz" data-quiz="pseudoclasses">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-pc" value="a"> :hover ocorre ao clicar</label>
+      <label><input type="radio" name="q-pc" value="b"> :hover ocorre ao passar o mouse</label>
+      <label><input type="radio" name="q-pc" value="c"> :focus não existe</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('pseudoclasses','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-pseudoelements" class="hidden-section">
+  <h2>Pseudo-elements</h2>
+  <p class="summary">Estilizam partes de elementos, como ::before e ::after.</p>
+  <div id="peBox" class="preview">Área</div>
+  <div class="controls">
+    <input id="peContent" class="input" placeholder="Conteúdo ::after">
+    <button class="btn" onclick="applyAfter('peBox','peContent',this)">Aplicar ::after</button>
+  </div>
+  <div class="quiz" data-quiz="pseudoelements">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-pe" value="a"> ::before e ::after adicionam conteúdo virtual</label>
+      <label><input type="radio" name="q-pe" value="b"> ::after remove texto</label>
+      <label><input type="radio" name="q-pe" value="c"> Não existem pseudo-elementos</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('pseudoelements','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-opacity" class="hidden-section">
+  <h2>Opacity</h2>
+  <p class="summary">Transparência de 0 a 1.</p>
+  <div class="controls">
+    <input id="opVal" class="input" type="number" step="0.1" min="0" max="1" placeholder="0 a 1">
+    <button class="btn" onclick="applyOpacity('opBox','opVal',this)">Aplicar</button>
+  </div>
+  <div id="opBox" class="preview" style="background:#ffeb3b">Opaco</div>
+  <div class="quiz" data-quiz="opacity">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-op" value="a"> 0 é totalmente visível</label>
+      <label><input type="radio" name="q-op" value="b"> 1 é totalmente visível</label>
+      <label><input type="radio" name="q-op" value="c"> 2 é válido</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('opacity','b',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-navbar" class="hidden-section">
+  <h2>Navigation Bars</h2>
+  <p class="summary">Barras podem ser horizontais ou verticais; links estilizados e organizados.</p>
+  <div class="preview">
+    <div class="navbar flex-bar">
+      <a href="#">Home</a><a href="#">Blog</a><a href="#">Sobre</a>
+    </div>
+  </div>
+  <div class="preview" style="margin-top:10px">
+    <div class="vertical-nav">
+      <a class="navbar" style="display:block" href="#">Início</a>
+      <a class="navbar" style="display:block" href="#">Serviços</a>
+      <a class="navbar" style="display:block" href="#">Contato</a>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="navbar">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-navbar" value="a"> Barras verticais usam coluna</label>
+      <label><input type="radio" name="q-navbar" value="b"> Barras horizontais não existem</label>
+      <label><input type="radio" name="q-navbar" value="c"> Links não podem ser estilizados</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('navbar','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+<section id="css-dropdowns" class="hidden-section">
+  <h2>Dropdowns</h2>
+  <p class="summary">Menus suspensos aparecem ao interagir; podem ser feitos só com CSS.</p>
+  <div class="preview">
+    <div class="dropdown">
+      <button class="btn">Menu</button>
+      <div class="dropdown-content">
+        <a href="#">Opção 1</a>
+        <a href="#">Opção 2</a>
+        <a href="#">Opção 3</a>
+      </div>
+    </div>
+  </div>
+  <div class="quiz" data-quiz="dropdowns">
+    <h4>Atividade</h4>
+    <div class="options">
+      <label><input type="radio" name="q-dropdowns" value="a"> :hover pode abrir um dropdown</label>
+      <label><input type="radio" name="q-dropdowns" value="b"> Dropdowns só funcionam com tabelas</label>
+      <label><input type="radio" name="q-dropdowns" value="c"> Não é possível com CSS</label>
+    </div>
+    <button class="btn" onclick="checkQuiz('dropdowns','a',this)">Verificar</button>
+    <div class="result"></div>
+  </div>
+</section>
+
+</div>
+
+<script>
+function toggleSection(id){document.querySelectorAll('.hidden-section').forEach(s=>{s.style.display=s.id===id?'block':'none'})}
+function markCompleted(btn){btn.classList.add('completed')}
+function checkQuiz(qid,correct,btn){const name='q-'+qid;const sel=document.querySelector('input[name="'+name+'"]:checked');const box=btn.parentElement.querySelector('.result');if(!sel){box.textContent='Selecione uma opção.';box.style.color='#e65100';return}if(sel.value===correct){box.textContent='Correto!';box.style.color='#2e7d32';markCompleted(btn)}else{box.textContent='Ops, tente novamente.';box.style.color='#c62828'}}
+function applyTextColor(id,colorId,btn){document.getElementById(id).style.color=document.getElementById(colorId).value;markCompleted(btn)}
+function applyStyleKV(id,propId,valId,btn){const el=document.getElementById(id);const prop=document.getElementById(propId).value;const val=document.getElementById(valId).value;el.style[prop]=val;markCompleted(btn)}
+function applySelectorDemo(targetSelId,colorId,btn){const t=document.getElementById(targetSelId).value;const c=document.getElementById(colorId).value;const scope=btn.closest('.hidden-section');scope.querySelectorAll('p, .destaque, #alvo').forEach(n=>{n.style.color=''}) ;if(t==='tag'){scope.querySelectorAll('p').forEach(n=>n.style.color=c)}else if(t==='class'){scope.querySelectorAll('.destaque').forEach(n=>n.style.color=c)}else{scope.querySelectorAll('#alvo').forEach(n=>n.style.color=c)}markCompleted(btn)}
+function demoAddCSS(whereId,btn){const w=document.getElementById(whereId).value;const box=document.getElementById('addResult');if(w==='inline'){box.innerHTML='<span style="color:#e91e63">Inline aplicado aqui</span>'}else if(w==='internal'){box.innerHTML='<span>Estilo interno ficaria em &lt;style&gt; no &lt;head&gt;</span>'}else{box.innerHTML='<span>Estilo externo via &lt;link rel="stylesheet" href="style.css"&gt;</span>'}markCompleted(btn)}
+function toggleShow(dstId,srcId,btn){const el=document.getElementById(dstId);const txt=document.getElementById(srcId).value;el.textContent=txt;el.style.display=el.style.display==='none'?'block':'none';markCompleted(btn)}
+function setColorsDemo(id,rgbId,hexId,hslId,btn){const el=document.getElementById(id);const v1=document.getElementById(rgbId).value;const v2=document.getElementById(hexId).value;const v3=document.getElementById(hslId).value;el.style.color=v1||el.style.color;el.style.backgroundColor=v2||el.style.backgroundColor;el.style.borderColor=v3||el.style.borderColor;el.style.borderStyle='solid';el.style.borderWidth='2px';markCompleted(btn)}
+function applyBackground(id,cId,imgId,repId,posId,attId,btn){const el=document.getElementById(id);const color=document.getElementById(cId).value;const img=document.getElementById(imgId).value;const rep=document.getElementById(repId).value;const pos=document.getElementById(posId).value;const att=document.getElementById(attId).value;el.style.backgroundColor=color;el.style.backgroundImage=img?("url('"+img+"')"):'none';el.style.backgroundRepeat=rep;el.style.backgroundPosition=pos;el.style.backgroundAttachment=att;markCompleted(btn)}
+function applyBorder(id,wId,sId,cId,rId,btn){const el=document.getElementById(id);el.style.borderWidth=document.getElementById(wId).value+'px';el.style.borderStyle=document.getElementById(sId).value;el.style.borderColor=document.getElementById(cId).value;el.style.borderRadius=document.getElementById(rId).value+'px';markCompleted(btn)}
+function applyStyleLiteral(id,prop,inputId,suffix,btn){const el=document.getElementById(id);const v=document.getElementById(inputId).value;if(v!==''&&v!=null){el.style[prop]=v+(suffix||'')}markCompleted(btn)}
+function applySizeLimit(id,wId,hId,mxId,btn){const el=document.getElementById(id);const w=document.getElementById(wId).value;const h=document.getElementById(hId).value;const mx=document.getElementById(mxId).value;if(w) el.style.width=w+'px';if(h) el.style.height=h+'px';if(mx) el.style.maxWidth=mx+'px';markCompleted(btn)}
+function applyBoxModel(id,padId,borderId,marginId,btn){const el=document.getElementById(id);const p=document.getElementById(padId).value;const b=document.getElementById(borderId).value;const m=document.getElementById(marginId).value;if(p)el.style.padding=p+'px';if(b){el.style.borderStyle='solid';el.style.borderWidth=b+'px'}if(m)el.style.margin=m+'px';markCompleted(btn)}
+function applyOutline(id,colorId,widthId,styleId,offsetId,btn){const el=document.getElementById(id);const color=document.getElementById(colorId).value;const width=document.getElementById(widthId).value;const style=document.getElementById(styleId).value;const offset=document.getElementById(offsetId).value;el.style.outline=width+'px '+style+' '+color;el.style.outlineOffset=offset+'px';markCompleted(btn)}
+function applyText(id,colorId,alignId,decId,transId,spaceId,shadowId,btn){const el=document.getElementById(id);el.style.color=document.getElementById(colorId).value;el.style.textAlign=document.getElementById(alignId).value;el.style.textDecoration=document.getElementById(decId).value;el.style.textTransform=document.getElementById(transId).value;const sp=document.getElementById(spaceId).value;el.style.letterSpacing=sp?sp+'px':'';el.style.textShadow=document.getElementById(shadowId).value;markCompleted(btn)}
+function applyFont(id,famId,sizeId,styleId,btn){const el=document.getElementById(id);el.style.fontFamily=document.getElementById(famId).value;const s=document.getElementById(sizeId).value;el.style.fontSize=s?s+'px':'';el.style.fontStyle=document.getElementById(styleId).value;markCompleted(btn)}
+function applyLinkColor(id,colorId,btn){document.getElementById(id).style.color=document.getElementById(colorId).value;markCompleted(btn)}
+function applyListStyle(id,typeId,btn){document.getElementById(id).style.listStyleType=document.getElementById(typeId).value;markCompleted(btn)}
+function applyTable(id,bwId,bcId,btn){const el=document.getElementById(id);el.style.borderWidth=document.getElementById(bwId).value+'px';el.style.borderStyle='solid';el.style.borderColor=document.getElementById(bcId).value;markCompleted(btn)}
+function applyDisplay(id,selId,btn){document.getElementById(id).style.display=document.getElementById(selId).value;markCompleted(btn)}
+function applyMaxMinWidth(id,minId,maxId,btn){const el=document.getElementById(id);const mn=document.getElementById(minId).value;const mx=document.getElementById(maxId).value;if(mn)el.style.minWidth=mn+'px';if(mx)el.style.maxWidth=mx+'px';markCompleted(btn)}
+function applyPosition(id,selId,btn){document.getElementById(id).style.position=document.getElementById(selId).value;markCompleted(btn)}
+function applyZIndex(id,inputId,btn){document.getElementById(id).style.zIndex=document.getElementById(inputId).value;markCompleted(btn)}
+function applyOverflow(id,selId,btn){document.getElementById(id).style.overflow=document.getElementById(selId).value;markCompleted(btn)}
+function applyFloat(id,selId,btn){document.getElementById(id).style.cssFloat=document.getElementById(selId).value;markCompleted(btn)}
+function applyInlineBlock(id1,id2,btn){document.getElementById(id1).style.display='inline-block';document.getElementById(id2).style.display='inline-block';markCompleted(btn)}
+function applyTextAlign(id,selId,btn){document.getElementById(id).style.textAlign=document.getElementById(selId).value;markCompleted(btn)}
+function applyOpacity(id,inputId,btn){document.getElementById(id).style.opacity=document.getElementById(inputId).value;markCompleted(btn)}
+function applyCombinatorDemo(selId,colorId,btn){const scope=document.getElementById('combWrap');scope.querySelectorAll('*').forEach(n=>n.style.background='');const t=document.getElementById(selId).value;const c=document.getElementById(colorId).value;let nodes=[];if(t==='desc'){nodes=scope.querySelectorAll('.parent p')}if(t==='child'){nodes=scope.querySelectorAll('.parent > p')}if(t==='adj'){nodes=scope.querySelectorAll('span + p')}nodes.forEach(n=>n.style.background=c+'33');markCompleted(btn)}
+function applyHoverColor(id,colorId,btn){const el=document.getElementById(id);const c=document.getElementById(colorId).value;const cls='hover-'+Math.random().toString(36).slice(2);const style=document.createElement('style');style.textContent='#'+id+':hover{background:'+c+';color:#fff}';document.head.appendChild(style);el.classList.add(cls);markCompleted(btn)}
+function applyAfter(id,inputId,btn){const el=document.getElementById(id);const txt=document.getElementById(inputId).value;const cls='pe-'+Math.random().toString(36).slice(2);el.classList.add(cls);const style=document.createElement('style');style.textContent='.'+cls+'::after{content:" '+txt.replace(/"/g,'\\"')+'";margin-left:8px;padding:2px 6px;background:#bbdefb;border-radius:6px}';document.head.appendChild(style);markCompleted(btn)}
+</script>
+</body>
+</html>
